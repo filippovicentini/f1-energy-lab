@@ -46,7 +46,13 @@ def fetch(client: HttpClient, endpoint: str, **params: Any) -> list[dict[str, An
 
 
 def to_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Rows -> DataFrame with UTC dates. Columns mixing types (e.g. ``gap_to_leader``
+    is a float or ``"+1 LAP"``) are stored as strings so Parquet can hold them."""
     df = pd.DataFrame(rows)
+    for col in df.select_dtypes(include="object").columns:
+        kinds = {type(v) for v in df[col] if v is not None and v == v}
+        if len(kinds) > 1:
+            df[col] = df[col].map(lambda v: None if v is None or v != v else str(v))
     for col in ("date", "date_start", "date_end"):
         if col in df.columns:
             df[col] = pd.to_datetime(df[col], utc=True, format="ISO8601")

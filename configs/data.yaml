@@ -27,13 +27,20 @@ resample:
   discrete: [n_gear, brake, drs]
 
 quality:
-  # A lap is "incomplete" if the largest time gap between consecutive car samples
-  # inside it exceeds this (provisional).
+  # A lap is "incomplete" if the largest time without a car (or location) sample
+  # inside it, lap boundaries included, exceeds this (provisional).
   max_sample_gap_s: 2.0
-  # ...or if fewer than this fraction of the lap is covered by location samples.
-  min_location_coverage: 0.9
-  # Throttle above 100 is a known OpenF1 artefact (values up to 104); clip and count.
-  throttle_clip: 100
+  # Valid laps whose integrated length deviates from the session median by more
+  # than this fraction are excluded as "length_outlier" (provisional).
+  max_length_deviation: 0.03
+  # OpenF1 marks invalid throttle/brake samples with 104 (seen at full throttle at
+  # 300 km/h with brake=104 at the same time, and on stationary cars). Treated as
+  # missing on these channels, counted in the report.
+  sentinel_value: 104
+  sentinel_channels: [throttle, brake]
+  # Laps where x/y path length and speed-integrated length differ by more than
+  # this fraction are excluded as "speed_xy_mismatch" (provisional).
+  max_speed_xy_mismatch: 0.02
 
 labels:
   # Provisional, to be fixed after looking at the histograms.
