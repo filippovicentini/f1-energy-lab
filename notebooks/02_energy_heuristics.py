@@ -100,9 +100,7 @@ tm = build_track_map(r26, l26.assign(is_push=l26["use"]), "monza", 2026)
 df, ev, _ = h.analyse_session(r26, tm)
 best = l26[l26["use"]].sort_values("lap_duration").iloc[0]
 key = (df["driver_number"] == best["driver_number"]) & (df["lap_number"] == best["lap_number"])
-evk = ev[
-    (ev["driver_number"] == best["driver_number"]) & (ev["lap_number"] == best["lap_number"])
-]
+evk = ev[(ev["driver_number"] == best["driver_number"]) & (ev["lap_number"] == best["lap_number"])]
 fg.lap_trace(
     df[key], evk, f"Monza 2026 Q, {best['driver']} {best['lap_duration']:.3f} s: detected events"
 ).show()
@@ -166,9 +164,7 @@ for s in ("Q", "R"):
     fg.circuit_dumbbell(ds, "lift_and_coast_m", f"lift-and-coast (m/lap, {s})").show()
 
 # %%
-med = delta.groupby("session")[
-    [f"{k}_{s}" for k in cols for s in ("2025", "2026")]
-].median()
+med = delta.groupby("session")[[f"{k}_{s}" for k in cols for s in ("2025", "2026")]].median()
 med.T.rename_axis("median over circuits")
 
 # %% [markdown]
