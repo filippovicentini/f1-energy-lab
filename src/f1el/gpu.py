@@ -77,6 +77,7 @@ def run_check(
     if dtype is None:
         dtype = torch.bfloat16 if dev.type == "cuda" else torch.float32
 
+    bf16: bool | None = None
     if dev.type == "cuda":
         props = torch.cuda.get_device_properties(dev)
         name = props.name
@@ -85,7 +86,6 @@ def run_check(
         bf16 = torch.cuda.is_bf16_supported()
     else:
         name, capability, vram = "CPU", None, None
-        bf16: bool | None = None
 
     gen = torch.Generator(device="cpu").manual_seed(0)
     a32 = torch.randn(size, size, generator=gen).to(dev)
