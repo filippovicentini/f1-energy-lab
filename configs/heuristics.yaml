@@ -1,0 +1,43 @@
+# Phase 2: track segmentation and energy heuristics.
+# These are proxies built from speed, throttle and brake only: OpenF1 has no
+# battery state or MGU-K power. All thresholds are first guesses, tuned on the data
+# (see reports/findings_v1.md), not values from the FIA regulations.
+
+track:
+  grid_step_m: 10.0           # reference line resolution
+  smooth_m: 70.0              # smoothing window for x/y and the reference speed
+  grade_smooth_m: 150.0       # smoothing window for the slope dz/ds
+  corner_min_drop_kmh: 15.0   # a corner is a speed minimum at least this deep
+  corner_min_spacing_m: 120.0
+  braking_min_share: 0.5      # share of reference laps braking at a point
+  straight_min_throttle: 98.0
+  straight_min_length_m: 200.0
+  align_max_shift: 0.03       # corners of two seasons match within 3% of a lap
+
+lift_and_coast:
+  max_throttle: 5.0           # %
+  min_duration_s: 0.4
+  min_speed_kmh: 120.0        # ignore slow-corner throttle pick-up
+  max_gap_to_brake_m: 120.0   # must end this close to a braking point or a corner
+
+clipping:
+  min_throttle: 98.0          # %
+  min_speed_kmh: 200.0
+  smooth_m: 50.0              # smoothing window for the acceleration
+  # the acceleration is corrected for the slope (a + g * dz/ds) before the
+  # thresholds: uphill, gravity alone slows the car (5% grade = -0.49 m/s^2)
+  # derating: speed falls at full throttle. Drag alone cannot do this on the flat,
+  # so it is the strong signal.
+  derate_max_accel: -0.2      # m/s^2
+  # plateau: speed almost flat at full throttle. Ambiguous: near top speed it is
+  # also what drag does (and in 2025 with DRS closed), so it is reported apart.
+  plateau_max_accel: 0.5      # m/s^2
+  min_length_m: 30.0
+
+recharge:
+  partial_throttle: [5.0, 95.0]   # % (exclusive bounds)
+
+drs_open_values: [10, 12, 14]     # OpenF1 drs codes for an open flap (2025 only)
+
+report:
+  deep_dive: [monza, spa, suzuka, albert_park]

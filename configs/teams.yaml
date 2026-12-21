@@ -1,0 +1,32 @@
+# Power-unit supplier per team and season (OpenF1 `team_name` -> supplier).
+# Energy deployment is decided by the power unit's software, so 2025 vs 2026 is
+# also compared by supplier.
+# TODO: verificare sulle entry list ufficiali FIA 2025 e 2026.
+power_unit:
+  2025:
+    Mercedes: Mercedes
+    McLaren: Mercedes
+    Williams: Mercedes
+    Aston Martin: Mercedes
+    Ferrari: Ferrari
+    Haas F1 Team: Ferrari
+    Kick Sauber: Ferrari
+    Red Bull Racing: Honda RBPT
+    Racing Bulls: Honda RBPT
+    Alpine: Renault
+  2026:
+    Mercedes: Mercedes
+    McLaren: Mercedes
+    Williams: Mercedes
+    Alpine: Mercedes
+    Ferrari: Ferrari
+    Haas F1 Team: Ferrari
+    Cadillac: Ferrari
+    Aston Martin: Honda
+    Red Bull Racing: Red Bull Ford
+    Racing Bulls: Red Bull Ford
+    Audi: Audi
+
+# Same team across the two seasons under a different name.
+lineage:
+  Kick Sauber: Audi

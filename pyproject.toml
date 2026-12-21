@@ -8,12 +8,15 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "httpx>=0.29.0",
+    "kaleido>=1.5.2",
     "matplotlib>=3.11.2",
     "numpy>=2.1",
     "pandas>=3.1.2",
     "pandera>=0.37.1",
+    "plotly>=7.2.0",
     "pyarrow>=26.0.1",
     "pyyaml>=6.0.5",
+    "scipy>=1.18.1",
     "tabulate>=0.10.0",
 ]
 
@@ -28,7 +31,11 @@ cu132 = ["torch>=2.7"]
 
 [dependency-groups]
 dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "jupytext>=1.19.8",
     "mypy>=1.13",
+    "nbconvert>=7.18.0",
     "pandas-stubs>=3.1.2.261202",
     "pre-commit>=4.0",
     "pytest>=8.3",
