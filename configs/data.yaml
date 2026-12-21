@@ -1,0 +1,42 @@
+# Data pipeline parameters. Thresholds marked "provisional" are set after looking
+# at the distributions in reports/data/ (Phase 1 report).
+
+paths:
+  data_dir: data            # relative to repo root; raw/, interim/, processed/ below it
+
+openf1:
+  base_url: https://api.openf1.org/v1
+  # Free tier: 3 req/s and 30 req/min (https://openf1.org, checked 2026-12-21).
+  max_per_second: 3
+  max_per_minute: 30
+  timeout_s: 120
+  max_retries: 6
+
+jolpica:
+  base_url: https://api.jolpi.ca/ergast/f1
+  # Jolpica documents 4 req/s burst, 500 req/h sustained.
+  max_per_second: 4
+  max_per_minute: 60
+  timeout_s: 60
+  max_retries: 6
+
+resample:
+  step_m: 10.0              # distance grid spacing
+  # Channels interpolated linearly in distance; the rest use the nearest real sample.
+  continuous: [speed, rpm, throttle, x, y, z]
+  discrete: [n_gear, brake, drs]
+
+quality:
+  # A lap is "incomplete" if the largest time gap between consecutive car samples
+  # inside it exceeds this (provisional).
+  max_sample_gap_s: 2.0
+  # ...or if fewer than this fraction of the lap is covered by location samples.
+  min_location_coverage: 0.9
+  # Throttle above 100 is a known OpenF1 artefact (values up to 104); clip and count.
+  throttle_clip: 100
+
+labels:
+  # Provisional, to be fixed after looking at the histograms.
+  quali_push_max_ratio: 1.02      # lap_time / driver's best lap in the session
+  race_push_max_ratio: 1.01       # lap_time / driver's stint median
+  traffic_gap_s: 1.5              # interval to car ahead below this = in traffic

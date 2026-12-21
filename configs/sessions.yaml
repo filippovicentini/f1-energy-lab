@@ -1,0 +1,9 @@
+# Sessions to build. Events are discovered from OpenF1 `/sessions` and
+# cross-checked against the Jolpica calendar; cancelled sessions are skipped.
+# Events are identified by CIRCUIT, not by name: e.g. the 2026 "Bahrain Grand
+# Prix" was held at Sepang, so name-based matching would compare two tracks.
+seasons: [2025, 2026]
+sessions: [Qualifying, Race]   # OpenF1 `session_name`; Sprint/Sprint Qualifying excluded
+
+# Optional: restrict to these circuit slugs (see configs/circuits.yaml). Empty = all.
+circuits: []
