@@ -8,7 +8,8 @@ The 2026 regulations split power roughly 50/50 between the combustion engine and
 2. **Self-supervised model** trains a transformer on distance-resampled laps to get embeddings and anomaly scores.
 3. **Reinforcement learning** pairs a simplified longitudinal lap simulator with an agent that decides where to deploy and where to harvest energy, so its strategy can be compared with the real one.
 
-> Status: **Phase 1: data pipeline.** See [`docs/PLAN.md`](docs/PLAN.md) for the roadmap and
+> Status: **Phase 2: energy heuristics** (first results in
+> [`reports/findings_v1.md`](reports/findings_v1.md)). See [`docs/PLAN.md`](docs/PLAN.md) for the roadmap and
 > [`docs/decisions.md`](docs/decisions.md) for changes to it.
 
 ## Setup
@@ -42,6 +43,20 @@ Downloads 2025 and 2026 qualifying and race sessions from [OpenF1](https://openf
 grid. About 2.5 hours because of OpenF1's rate limits; interrupt and rerun at will, it
 resumes. The report lands in `reports/data/`. Dataset layout, columns, exclusion rules
 and known data quirks: [`docs/data.md`](docs/data.md).
+
+## Energy heuristics (Phase 2)
+
+```bash
+uv run python -m f1el.analysis
+```
+
+Segments every circuit raced in both seasons (corners, braking zones, straights),
+aligns 2026 on 2025 by matching corners, and detects lift-and-coast, clipping (speed
+falling or flat at full throttle) and a recharge proxy on dry push laps. Writes
+aggregated tables and Plotly figures to `reports/phase2/` in about two minutes; the
+notebook [`notebooks/02_energy_heuristics.ipynb`](notebooks/02_energy_heuristics.ipynb)
+walks through them. Observations, measured vs hypothesis:
+[`reports/findings_v1.md`](reports/findings_v1.md).
 
 ## Development
 
