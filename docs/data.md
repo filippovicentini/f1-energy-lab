@@ -111,8 +111,11 @@ because speed sensors differ by up to ~1% between cars.
   but raw `speed` keeps the bias: compare speeds across teams with care.
 - **Official circuit lengths are 0.3–2.6% longer** than the measured lap, depending
   on the circuit (centreline vs racing line, and possibly the reference values).
-  The gap is stable within a circuit: Q vs R and 2025 vs 2026 agree to ~0.1% except
-  Shanghai (−1.5% in 2025, −0.3% in 2026). See `reports/data/README.md`.
+  The gap is stable within a circuit: Q vs R and 2025 vs 2026 agree within 0.12%
+  (most within 0.06%), which is the acceptance check (`reports/data/length_check.csv`).
+- **Shanghai x/y scale differs between seasons**: the x/y lap is 5368 m in 2025 and
+  5434 m in 2026 (+1.2%) while the speed integrals agree within 0.2%. Distances at
+  Shanghai are not comparable across seasons without an alignment.
 - **Red flags are sometimes sent only as text**: "RED FLAG - RACE SUSPENDED" with a
   null `flag` (Monza 2026). Matching must be anchored: "CHEQUERED FLAG" contains
   "RED FLAG", and stewards' notes mention "RED FLAG INFRINGEMENT".

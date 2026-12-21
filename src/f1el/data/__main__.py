@@ -57,11 +57,11 @@ def build(args: argparse.Namespace) -> int:
     if "report" in args.step:
         out = REPO_ROOT / "reports" / "data"
         table = report.write_report(cat.sessions, errors, cat.issues, out)
-        n_len = int(table["length_median_m"].notna().sum())
+        circuits = report.length_consistency(table)
         print(
             f"report: {out / 'README.md'}\n"
             f"  valid laps {int(table['valid'].sum())}, "
-            f"lap-length check {int(table['length_ok'].sum())}/{n_len} sessions, "
+            f"lap-length check {int(circuits['ok'].sum())}/{len(circuits)} circuits, "
             f"errors {len(errors)}"
         )
     return 1 if errors else 0

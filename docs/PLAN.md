@@ -68,6 +68,8 @@ f1-energy-lab/
 
 **Criteri di accettazione:** un comando `python -m f1el.data build --season 2025 2026` costruisce il dataset completo; report con il numero di giri validi per evento; test sul ricampionamento (la lunghezza del giro ricampionato è coerente con la lunghezza del circuito entro l'1%).
 
+> **Aggiornato (2026-12-21, vedi `docs/decisions.md`):** il confronto diretto con la lunghezza ufficiale (linea centrale) non regge, perché le auto percorrono la traiettoria di gara. Il criterio è ora di coerenza: per ogni circuito le mediane delle sessioni (Q/R, 2025/2026) entro lo 0,5% tra loro e la mediana del circuito entro il 3% dalla lunghezza ufficiale.
+
 ---
 
 ## Fase 2 — Segmentazione del circuito ed euristiche energetiche

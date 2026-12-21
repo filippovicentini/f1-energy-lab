@@ -15,7 +15,11 @@ import pandas as pd
 from f1el import config
 from f1el.data.storage import SessionRef, processed_dir
 
-LENGTH_TOLERANCE = 0.01  # acceptance criterion: median lap length within 1%
+# Acceptance criterion for distance (docs/decisions.md): the official length is
+# measured on the centreline, the cars drive the shorter racing line, so the
+# measured lap is checked for consistency rather than against the official value.
+CONSISTENCY_TOLERANCE = 0.005  # session medians of one circuit within 0.5%
+OFFICIAL_TOLERANCE = 0.03  # circuit median within 3% of the official length
 
 
 def load_laps(refs: list[SessionRef]) -> pd.DataFrame:
@@ -63,8 +67,37 @@ def session_table(
                 "error": errors.get(r.label(), ""),
             }
         )
+    return pd.DataFrame(rows)
+
+
+def length_consistency(sessions: pd.DataFrame) -> pd.DataFrame:
+    """Per-circuit lap-length check on the session medians.
+
+    ``spread`` is (max - min) / median over every session of the circuit with a
+    measured length, so it covers Q vs R and 2025 vs 2026 at once. A circuit with a
+    single measured session cannot be checked for consistency (``consistent`` NaN).
+    """
+    s = sessions.dropna(subset=["length_median_m"])
+    rows = []
+    for circuit, g in s.groupby("circuit", sort=True):
+        med = float(g["length_median_m"].median())
+        n = len(g)
+        spread = (g["length_median_m"].max() - g["length_median_m"].min()) / med
+        official_err = med / float(g["length_ref_m"].iloc[0]) - 1
+        consistent = spread <= CONSISTENCY_TOLERANCE if n > 1 else np.nan
+        rows.append(
+            {
+                "circuit": circuit,
+                "sessions": n,
+                "length_median_m": round(med, 1),
+                "spread": spread if n > 1 else np.nan,
+                "official_err": official_err,
+                "consistent": consistent,
+                "official_ok": abs(official_err) <= OFFICIAL_TOLERANCE,
+            }
+        )
     df = pd.DataFrame(rows)
-    df["length_ok"] = df["length_err"].abs() <= LENGTH_TOLERANCE
+    df["ok"] = (df["consistent"] != False) & df["official_ok"]  # noqa: E712 (NaN passes)
     return df
 
 
@@ -126,9 +159,9 @@ def label_figure(laps: pd.DataFrame, path: Path) -> None:
         axes[1, 2],
         100 * (err["length_m"] / err["circuit"].map(ref) - 1),
         "Sessions: median lap length vs official (%)",
-        np.linspace(-3, 3, 61),
+        np.linspace(-4, 4, 81),
     )
-    for x in (-100 * LENGTH_TOLERANCE, 100 * LENGTH_TOLERANCE):
+    for x in (-100 * OFFICIAL_TOLERANCE, 100 * OFFICIAL_TOLERANCE):
         axes[1, 2].axvline(x, color="#C44E52", ls="--", lw=1)
     fig.suptitle("Phase 1 label and quality distributions (valid laps unless stated)")
     fig.tight_layout()
@@ -144,6 +177,8 @@ def write_report(
     laps = load_laps(refs)
     sessions = session_table(laps, refs, errors)
     sessions.to_csv(out_dir / "sessions.csv", index=False, float_format="%.5g")
+    circuits = length_consistency(sessions)
+    circuits.to_csv(out_dir / "length_check.csv", index=False, float_format="%.5g")
 
     excl = pd.DataFrame()
     if not laps.empty:
@@ -180,22 +215,31 @@ def write_report(
     n_sessions = len(refs)
     n_processed = int((sessions["laps"] > 0).sum())
     n_errors = int((sessions["error"] != "").sum())
-    n_len_ok = int(sessions["length_ok"].sum())
-    n_len = int(sessions["length_median_m"].notna().sum())
+    n_len_ok = int(circuits["ok"].sum()) if len(circuits) else 0
+    n_single = int(circuits["consistent"].isna().sum()) if len(circuits) else 0
     lines = ["# Phase 1 dataset report", ""]
     lines += [
         f"- Sessions in catalog: **{n_sessions}**; processed: **{n_processed}**; "
         f"with errors: **{n_errors}**",
         f"- Laps: **{int(sessions['laps'].sum())}**, valid: **{int(sessions['valid'].sum())}**, "
         f"push: **{int(sessions['push'].sum())}**",
-        f"- Lap-length check (median valid lap within {LENGTH_TOLERANCE:.0%} of official): "
-        f"**{n_len_ok}/{n_len}** sessions pass",
+        f"- Lap-length check (session medians of a circuit within "
+        f"{CONSISTENCY_TOLERANCE:.1%} of each other, circuit within "
+        f"{OFFICIAL_TOLERANCE:.0%} of official): **{n_len_ok}/{len(circuits)}** circuits "
+        f"pass ({n_single} with a single session, official check only)",
         "",
         "## Valid laps per event",
         "",
         by_event.to_markdown(index=False),
         "",
-        "## Lap length vs official circuit length",
+        "## Lap-length check per circuit",
+        "",
+        circuits.assign(
+            spread=lambda d: (100 * d["spread"]).round(2).astype(str) + "%",
+            official_err=lambda d: (100 * d["official_err"]).round(2).astype(str) + "%",
+        ).to_markdown(index=False, floatfmt=".4g"),
+        "",
+        "## Lap length per session",
         "",
         sessions[
             [
@@ -208,7 +252,6 @@ def write_report(
                 "length_ref_m",
                 "length_err",
                 "speed_scale_median",
-                "length_ok",
             ]
         ]
         .assign(length_err=lambda d: (100 * d["length_err"]).round(2).astype(str) + "%")

@@ -7,25 +7,34 @@ from pathlib import Path
 import pytest
 
 from f1el import config
-from f1el.data import catalog, openf1, process
+from f1el.data import catalog, openf1, process, report
 
 
 @pytest.mark.network
-def test_real_session_lap_length_within_one_percent(
+def test_real_sessions_lap_length_is_consistent(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("F1EL_DATA_DIR", str(tmp_path))
     with openf1.make_client() as of, catalog.make_jolpica_client() as jp:
-        cat = catalog.build_catalog(of, jp, [2026], ["Qualifying"], circuits=["albert_park"])
-        assert len(cat.sessions) == 1
-        ref = cat.sessions[0]
-        openf1.download_session(of, ref)
+        cat = catalog.build_catalog(of, jp, [2025, 2026], ["Qualifying"], circuits=["albert_park"])
+        assert len(cat.sessions) == 2
+        for r in cat.sessions:
+            openf1.download_session(of, r)
 
-    res = process.process_session(ref)
+    results = [process.process_session(r) for r in cat.sessions]
+    medians = []
+    for res in results:
+        valid = res.laps[res.laps["exclusion"] == ""]
+        assert len(valid) > 50
+        medians.append(float(valid["length_m"].median()))
+    # Acceptance criterion: 2025 and 2026 agree within 0.5%, and both are within
+    # 3% of the official (centreline) length.
+    assert (max(medians) - min(medians)) / min(medians) < report.CONSISTENCY_TOLERANCE
+    official = config.load("circuits")["circuits"]["albert_park"]["length_km"] * 1000
+    assert all(abs(m / official - 1) < report.OFFICIAL_TOLERANCE for m in medians)
+
+    res = results[-1]
     valid = res.laps[res.laps["exclusion"] == ""]
-    assert len(valid) > 50
-    official = config.load("circuits")["circuits"][ref.circuit]["length_km"] * 1000
-    assert abs(valid["length_m"].median() / official - 1) < 0.01
 
     # Resampled laps are consistent with their lap length and grid step.
     step = config.load("data")["resample"]["step_m"]
