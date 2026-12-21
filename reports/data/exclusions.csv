@@ -1,0 +1,5 @@
+season,round,circuit,session,length_outlier,no_lap_time,pit_in,pit_out,race_lap_1,red_flag,safety_car,speed_xy_mismatch,valid,virtual_safety_car
+2025,1,albert_park,Q,0,22,79,98,0,0,0,0,104,0
+2025,1,albert_park,R,0,7,11,9,0,0,380,0,521,0
+2026,1,albert_park,Q,1,30,49,88,0,26,0,1,164,0
+2026,1,albert_park,R,0,5,10,16,20,0,0,23,816,118

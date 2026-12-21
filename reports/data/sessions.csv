@@ -1,0 +1,5 @@
+season,round,circuit,event,session,laps,valid,push,length_median_m,length_ref_m,length_err,speed_scale_median,car_gap_p99_s,sentinel_samples,error,length_ok
+2025,1,albert_park,Australian Grand Prix,Q,303,104,88,5235.4,5278,-0.0080653,1.0011,1.24,2,,True
+2025,1,albert_park,Australian Grand Prix,R,928,521,398,5236.2,5278,-0.0079108,1,1.281,75,,True
+2026,1,albert_park,Australian Grand Prix,Q,359,164,97,5236.8,5278,-0.0078141,1.0003,1.441,48,,True
+2026,1,albert_park,Australian Grand Prix,R,1008,816,690,5236.2,5278,-0.0079103,1.0031,1.801,1675,,True
