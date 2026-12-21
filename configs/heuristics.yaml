@@ -33,6 +33,7 @@ clipping:
   # also what drag does (and in 2025 with DRS closed), so it is reported apart.
   plateau_max_accel: 0.5      # m/s^2
   min_length_m: 30.0
+  merge_gap_m: 30.0           # one event if interrupted by up to this much
 
 recharge:
   partial_throttle: [5.0, 95.0]   # % (exclusive bounds)

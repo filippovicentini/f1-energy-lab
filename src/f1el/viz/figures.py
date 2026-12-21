@@ -229,3 +229,63 @@ def save(fig: go.Figure, out: Path, name: str, png: bool = True) -> None:
     fig.write_html(out / f"{name}.html", include_plotlyjs="cdn", full_html=True)
     if png:
         fig.write_image(out / f"{name}.png", width=1100, height=fig.layout.height or 480, scale=2)
+
+
+EVENT_FILL = {"lift_and_coast": "rgba(37,125,224,0.25)", "derate": "rgba(244,114,48,0.30)"}
+
+
+def lap_trace(df: pd.DataFrame, events: pd.DataFrame, title: str) -> go.Figure:
+    """One lap: speed and throttle, with lift-and-coast and derate stretches shaded."""
+    fig = make_subplots(
+        rows=2, cols=1, shared_xaxes=True, row_heights=[0.65, 0.35], vertical_spacing=0.06
+    )
+    for e in events[events["kind"].isin(list(EVENT_FILL))].itertuples():
+        for row in (1, 2):
+            fig.add_vrect(
+                x0=e.start_m,
+                x1=e.end_m,
+                fillcolor=EVENT_FILL[str(e.kind)],
+                line_width=0,
+                layer="below",
+                row=row,
+                col=1,
+            )
+    fig.add_trace(
+        go.Scatter(
+            x=df["distance"],
+            y=df["speed"],
+            name="speed",
+            line={"color": TEXT, "width": 2},
+            hovertemplate="%{y:.0f} km/h<extra></extra>",
+        ),
+        row=1,
+        col=1,
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=df["distance"],
+            y=df["throttle"],
+            name="throttle",
+            line={"color": TEXT_2, "width": 2},
+            hovertemplate="%{y:.0f}%<extra></extra>",
+        ),
+        row=2,
+        col=1,
+    )
+    # legend entries for the shading
+    for kind, color in EVENT_FILL.items():
+        fig.add_trace(
+            go.Scatter(
+                x=[None],
+                y=[None],
+                mode="markers",
+                marker={"size": 12, "color": color, "symbol": "square"},
+                name=KIND_NAME[kind],
+            ),
+            row=1,
+            col=1,
+        )
+    fig.update_yaxes(title="speed (km/h)", row=1, col=1)
+    fig.update_yaxes(title="throttle (%)", range=[-5, 105], row=2, col=1)
+    fig.update_xaxes(title="distance (m)", row=2, col=1)
+    return _layout(fig, title, height=520)

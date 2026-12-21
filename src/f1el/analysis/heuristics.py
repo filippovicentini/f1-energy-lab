@@ -138,17 +138,50 @@ def lift_and_coast(df: pd.DataFrame, track: TrackMap) -> pd.DataFrame:
     return ev.reset_index(drop=True)
 
 
+def _step_m(df: pd.DataFrame) -> float:
+    return float(np.median(np.diff(df["distance"].to_numpy()[:50])))
+
+
+def erode(mask: np.ndarray, lap_id: np.ndarray, k: int) -> np.ndarray:
+    """True only where ``mask`` holds for ``k`` samples on both sides, within a lap."""
+    out = np.asarray(mask, dtype=bool).copy()
+    for shift in range(1, k + 1):
+        fwd = np.r_[mask[shift:], np.zeros(shift, dtype=bool)]
+        fwd_same = np.r_[lap_id[shift:] == lap_id[:-shift], np.zeros(shift, dtype=bool)]
+        bwd = np.r_[np.zeros(shift, dtype=bool), mask[:-shift]]
+        bwd_same = np.r_[np.zeros(shift, dtype=bool), lap_id[shift:] == lap_id[:-shift]]
+        # a lap boundary counts as "still true" (laps start and end on a straight)
+        out &= (fwd | ~fwd_same) & (bwd | ~bwd_same)
+    return out
+
+
+def close_gaps(mask: np.ndarray, lap_id: np.ndarray, k: int) -> np.ndarray:
+    """Fill runs of up to ``k`` False samples between two True ones in the same lap."""
+    out = np.asarray(mask, dtype=bool).copy()
+    s, e = event_runs(~out, lap_id)
+    for a, b in zip(s, e, strict=True):
+        inside = a > 0 and b < len(out) and lap_id[a - 1] == lap_id[b]
+        if b - a <= k and inside and out[a - 1] and out[b]:
+            out[a:b] = True
+    return out
+
+
 def clipping(df: pd.DataFrame) -> pd.DataFrame:
     c = _cfg()["clipping"]
-    base = (
-        (df["throttle"].to_numpy() >= c["min_throttle"])
-        & (df["speed"].to_numpy() >= c["min_speed_kmh"])
-        & (df["straight"].to_numpy() > 0)
+    step = _step_m(df)
+    lap_id = df["lap_id"].to_numpy()
+    # Full throttle over the whole smoothing window: otherwise the smoothed
+    # acceleration already "sees" the braking that follows the straight.
+    full = erode(
+        df["throttle"].to_numpy() >= c["min_throttle"], lap_id, round(c["smooth_m"] / 2 / step)
     )
+    base = full & (df["speed"].to_numpy() >= c["min_speed_kmh"]) & (df["straight"].to_numpy() > 0)
     acc = df["accel_flat"].to_numpy()
+    gap = round(c["merge_gap_m"] / step)
     parts = []
     for kind, thr in (("derate", c["derate_max_accel"]), ("plateau", c["plateau_max_accel"])):
-        ev = _events(df, base & (acc <= thr), kind)
+        mask = close_gaps(base & (acc <= thr), lap_id, gap) & base
+        ev = _events(df, mask, kind)
         if not ev.empty:
             parts.append(ev[ev["length_m"] >= c["min_length_m"]])
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()

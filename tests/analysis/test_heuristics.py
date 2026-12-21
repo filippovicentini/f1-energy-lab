@@ -147,3 +147,20 @@ def test_lap_summary_and_season_delta() -> None:
     dt = delta_table(s, ["circuit", "session", "season"])
     assert dt["lift_and_coast_m_delta"].iloc[0] == 90.0
     assert dt["laps_2025"].iloc[0] == 2
+
+
+def test_erode_and_close_gaps_stay_within_laps() -> None:
+    lap_id = np.array([0, 0, 0, 0, 0, 1, 1, 1])
+    m = np.array([1, 1, 1, 1, 0, 1, 1, 1], dtype=bool)
+    # one sample each side must also be True; lap ends count as True
+    assert h.erode(m, lap_id, 1).tolist() == [1, 1, 1, 0, 0, 1, 1, 1]
+    g = np.array([1, 0, 0, 1, 0, 1, 0, 1], dtype=bool)
+    # 2-sample gap in lap 0 is filled; the gap at the lap boundary is not
+    assert h.close_gaps(g, lap_id, 2).tolist() == [1, 1, 1, 1, 0, 1, 1, 1]
+
+
+def test_end_of_straight_braking_does_not_leak_into_clipping() -> None:
+    # accelerating at full throttle right up to the braking point: no clipping
+    speed, throttle, brake = base()
+    ev = h.clipping(h.prepare(lap(speed, throttle, brake), track()))
+    assert ev.empty
