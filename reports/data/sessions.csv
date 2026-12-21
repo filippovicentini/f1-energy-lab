@@ -1,95 +1,95 @@
-season,round,circuit,event,session,laps,valid,push,length_median_m,length_ref_m,length_err,speed_scale_median,car_gap_p99_s,sentinel_samples,error,length_ok
-2025,1,albert_park,Australian Grand Prix,Q,303,104,88,5235.4,5278,-0.0080653,1.0011,1.24,2,,True
-2025,1,albert_park,Australian Grand Prix,R,928,521,398,5236.2,5278,-0.0079108,1,1.281,75,,True
-2025,2,shanghai,Chinese Grand Prix,Q,314,129,97,5368,5451,-0.015224,0.99541,1.28,0,,False
-2025,2,shanghai,Chinese Grand Prix,R,1066,996,935,5367.1,5451,-0.01539,0.99837,1.281,16,,False
-2025,3,suzuka,Japanese Grand Prix,Q,292,109,90,5764,5807,-0.0073971,0.99748,1.561,1,,True
-2025,3,suzuka,Japanese Grand Prix,R,1059,997,934,5764.4,5807,-0.0073382,0.99867,1.48,12,,True
-2025,4,bahrain,Bahrain Grand Prix,Q,277,93,79,5335.3,5412,-0.014179,0.99382,1.319,0,,False
-2025,4,bahrain,Bahrain Grand Prix,R,1129,938,858,5334.6,5412,-0.014304,0.99601,1.679,2,,False
-2025,5,jeddah,Saudi Arabian Grand Prix,Q,290,111,86,6102.3,6174,-0.011618,0.9986,1.281,13,,False
-2025,5,jeddah,Saudi Arabian Grand Prix,R,899,792,745,6103.5,6174,-0.011425,1.0015,1.32,9,,False
-2025,6,miami,Miami Grand Prix,Q,314,112,91,5342.9,5412,-0.012772,0.9998,1.241,1,,False
-2025,6,miami,Miami Grand Prix,R,559,465,449,5342.3,5412,-0.012878,1.0014,1.84,2,,False
-2025,7,imola,Emilia Romagna Grand Prix,Q,282,93,83,4860.8,4909,-0.0098232,0.99551,1.36,0,,True
-2025,7,imola,Emilia Romagna Grand Prix,R,1207,943,863,4863,4909,-0.0093692,0.99805,1.36,14,,True
-2025,8,monaco,Monaco Grand Prix,Q,433,252,97,3267,3337,-0.020992,0.99431,1.36,7,,False
-2025,8,monaco,Monaco Grand Prix,R,1425,1271,955,3266.7,3337,-0.021055,0.99519,1.44,13,,False
-2025,9,catalunya,Spanish Grand Prix,Q,247,89,76,4605.2,4657,-0.011119,0.99323,1.2887,47,,False
-2025,9,catalunya,Spanish Grand Prix,R,1204,973,881,4606.2,4657,-0.010905,0.99639,1.361,23,,False
-2025,10,villeneuve,Canadian Grand Prix,Q,390,186,107,4310.1,4361,-0.011665,0.99642,1.32,11,,False
-2025,10,villeneuve,Canadian Grand Prix,R,1349,1157,1045,4309.5,4361,-0.011817,0.99924,1.32,78,,False
-2025,11,red_bull_ring,Austrian Grand Prix,Q,310,114,93,4285.8,4318,-0.0074635,0.99703,1.32,0,,True
-2025,11,red_bull_ring,Austrian Grand Prix,R,1128,994,904,4287.8,4318,-0.0069895,0.99903,1.321,9,,True
-2025,12,silverstone,British Grand Prix,Q,291,115,90,5819.6,5891,-0.012115,0.99894,1.32,12,,False
-2025,12,silverstone,British Grand Prix,R,827,486,392,5821.7,5891,-0.011768,0.99817,1.28,70,,False
-2025,13,spa,Belgian Grand Prix,Q,292,101,84,6943.1,7004,-0.0087009,0.99936,1.319,4,,True
-2025,13,spa,Belgian Grand Prix,R,879,805,645,6941.8,7004,-0.0088874,1.0013,1.281,744,,True
-2025,14,hungaroring,Hungarian Grand Prix,Q,264,103,85,4318.9,4381,-0.014176,0.99394,1.32,0,,False
-2025,14,hungaroring,Hungarian Grand Prix,R,1369,1289,1119,4321.1,4381,-0.013671,0.99632,1.4,16,,False
-2025,15,zandvoort,Dutch Grand Prix,Q,290,100,90,4206.1,4259,-0.012421,0.99206,1.401,2,,False
-2025,15,zandvoort,Dutch Grand Prix,R,1365,988,945,4205.8,4259,-0.012502,0.9949,1.399,1,,False
-2025,16,monza,Italian Grand Prix,Q,315,122,96,5756.7,5793,-0.0062606,0.99982,1.161,0,,True
-2025,16,monza,Italian Grand Prix,R,976,907,807,5757.1,5793,-0.0061954,1.0025,1.321,40,,True
-2025,17,baku,Azerbaijan Grand Prix,Q,0,0,0,,6003,,,,0,process: ValueError('2025 R17 baku Q: no laps in OpenF1'),False
-2025,17,baku,Azerbaijan Grand Prix,R,968,836,774,5953.8,6003,-0.0081957,1.0033,1.241,102,,True
-2025,18,marina_bay,Singapore Grand Prix,Q,298,116,84,4856.3,4940,-0.016946,0.99317,1.319,10,,False
-2025,18,marina_bay,Singapore Grand Prix,R,1229,1161,988,4857.3,4940,-0.016744,0.99626,1.361,440,,False
-2025,19,americas,United States Grand Prix,Q,285,104,76,5415,5513,-0.017781,0.99444,1.28,7,,False
-2025,19,americas,United States Grand Prix,R,1067,964,890,5417.5,5513,-0.017317,0.99639,1.44,135,,False
-2025,20,rodriguez,Mexico City Grand Prix,Q,307,120,94,4241.6,4304,-0.014505,0.99916,1.3124,0,,False
-2025,20,rodriguez,Mexico City Grand Prix,R,1266,1157,1076,4240.8,4304,-0.014686,1.0015,1.44,30,,False
-2025,21,interlagos,São Paulo Grand Prix,Q,316,122,94,4227.4,4309,-0.018942,0.99674,1.32,0,,False
-2025,21,interlagos,São Paulo Grand Prix,R,1252,1033,971,4226.6,4309,-0.019128,0.99862,1.2,22,,False
-2025,22,vegas,Las Vegas Grand Prix,Q,375,275,59,6150.8,6201,-0.0081004,0.99917,1.281,77,,True
-2025,22,vegas,Las Vegas Grand Prix,R,888,757,696,6149.3,6201,-0.0083424,1.0019,1.279,409,,True
-2025,23,losail,Qatar Grand Prix,Q,358,169,109,5380.4,5419,-0.0071297,0.99953,1.24,0,,True
-2025,23,losail,Qatar Grand Prix,R,1070,903,847,5380.3,5419,-0.0071431,1.002,1.359,79,,True
-2025,24,yas_marina,Abu Dhabi Grand Prix,Q,286,112,92,5224.3,5281,-0.010737,0.9988,2,19,,False
-2025,24,yas_marina,Abu Dhabi Grand Prix,R,1156,1076,968,5224.9,5281,-0.010623,1.0018,1.32,943,,False
-2026,1,albert_park,Australian Grand Prix,Q,359,164,97,5236.8,5278,-0.0078141,1.0003,1.441,48,,True
-2026,1,albert_park,Australian Grand Prix,R,1008,816,690,5236.2,5278,-0.0079103,1.0031,1.801,1675,,True
-2026,2,shanghai,Chinese Grand Prix,Q,325,88,67,5433.5,5451,-0.0032093,1.0053,1.361,1389,,True
-2026,2,shanghai,Chinese Grand Prix,R,924,631,581,5434.4,5451,-0.0030488,1.0074,1.399,8227,,True
-2026,3,suzuka,Japanese Grand Prix,Q,324,127,91,5763.4,5807,-0.0075042,0.99932,1.32,2194,,True
-2026,3,suzuka,Japanese Grand Prix,R,1108,766,718,5764.8,5807,-0.0072712,1.0005,1.32,11679,,True
-2026,4,miami,Miami Grand Prix,Q,324,122,93,5343.6,5412,-0.012648,1.0009,1.28,35,,False
-2026,4,miami,Miami Grand Prix,R,1042,817,736,5342.1,5412,-0.012922,1.0014,1.36,583,,False
-2026,5,villeneuve,Canadian Grand Prix,Q,456,273,101,4310.3,4361,-0.011616,0.99643,1.28,64,,False
-2026,5,villeneuve,Canadian Grand Prix,R,1212,1038,782,4309.7,4361,-0.011755,0.99735,1.319,222,,False
-2026,6,monaco,Monaco Grand Prix,Q,484,288,96,3267.2,3337,-0.020913,0.9958,1.28,1,,False
-2026,6,monaco,Monaco Grand Prix,R,1452,57,52,3266.8,3337,-0.021042,0.99572,1.239,0,,False
-2026,7,catalunya,Barcelona Grand Prix,Q,255,91,76,4605.4,4657,-0.011089,0.99297,1.2801,22,,False
-2026,7,catalunya,Barcelona Grand Prix,R,1241,1039,908,4606.7,4657,-0.010794,0.99543,1.44,246,,False
-2026,8,red_bull_ring,Austrian Grand Prix,Q,290,97,84,4283.2,4318,-0.0080708,0.9983,1.411,3979,,True
-2026,8,red_bull_ring,Austrian Grand Prix,R,1342,1169,1029,4288.2,4318,-0.00689,1.0005,1.64,203,,True
-2026,9,silverstone,British Grand Prix,Q,309,111,91,5819.7,5891,-0.012097,0.99853,1.161,15,,False
-2026,9,silverstone,British Grand Prix,R,1114,860,788,5821.7,5891,-0.011759,1.0007,1.36,449,,False
-2026,10,spa,Belgian Grand Prix,Q,269,102,85,6942.8,7004,-0.0087333,0.99889,1.319,55,,True
-2026,10,spa,Belgian Grand Prix,R,875,686,647,6942.6,7004,-0.0087615,1.0006,1.28,766,,True
-2026,11,hungaroring,Hungarian Grand Prix,Q,299,114,87,4320.8,4381,-0.01374,0.99474,1.52,3987,,False
-2026,11,hungaroring,Hungarian Grand Prix,R,1432,105,94,4321.4,4381,-0.013596,0.99778,1.12,336,,False
-2026,12,zandvoort,Dutch Grand Prix,Q,377,179,83,4208.3,4259,-0.011907,0.99358,1.2584,5,,False
-2026,12,zandvoort,Dutch Grand Prix,R,1372,1098,944,4207.1,4259,-0.012175,0.99578,1.4,582,,False
-2026,13,monza,Italian Grand Prix,Q,307,102,80,5755.9,5793,-0.0063973,0.99823,1.36,72,,True
-2026,13,monza,Italian Grand Prix,R,1055,813,719,5757.3,5793,-0.0061665,0.99987,1.321,1229,,True
-2026,14,madring,Spanish Grand Prix,Q,312,141,85,5330.6,5474,-0.0262,0.99772,1.24,6,,False
-2026,14,madring,Spanish Grand Prix,R,1109,1014,803,5332.3,5474,-0.025894,0.99977,1.32,898,,False
-2026,15,baku,Azerbaijan Grand Prix,Q,373,247,101,5954,6003,-0.0081564,0.99972,1.24,103,,True
-2026,15,baku,Azerbaijan Grand Prix,R,983,771,689,5953.9,6003,-0.0081758,1.002,1.4,286,,True
-2026,16,sepang,Bahrain Grand Prix in Malaysia,Q,239,92,77,5488.9,5543,-0.0097518,1.002,1.239,8,,True
-2026,16,sepang,Bahrain Grand Prix in Malaysia,R,1145,679,568,5489.4,5543,-0.0096651,1.0029,1.32,182,,True
-2026,17,marina_bay,Singapore Grand Prix,Q,363,168,91,4857.1,4940,-0.016778,0.99492,1.32,130,,False
-2026,17,marina_bay,Singapore Grand Prix,R,1240,1077,914,4857.2,4940,-0.016753,0.99672,1.28,705,,False
-2026,18,americas,United States Grand Prix,Q,280,111,83,5415.1,5513,-0.017751,0.99483,1.321,32,,False
-2026,18,americas,United States Grand Prix,R,1166,1004,920,5417.8,5513,-0.017271,0.99654,1.36,779,,False
-2026,19,rodriguez,Mexico City Grand Prix,Q,366,160,87,4241.2,4304,-0.014603,1.0002,1.44,3,,False
-2026,19,rodriguez,Mexico City Grand Prix,R,1369,1058,989,4240.9,4304,-0.014652,1.0019,1.4,62,,False
-2026,20,interlagos,Brazilian Grand Prix,Q,391,264,67,4227,4309,-0.019028,0.99666,1.2,34,,False
-2026,20,interlagos,Brazilian Grand Prix,R,1437,1286,921,4226.6,4309,-0.019115,0.9974,1.36,433,,False
-2026,21,vegas,Las Vegas Grand Prix,Q,395,258,104,6151.2,6201,-0.0080286,0.99737,1.28,653,,True
-2026,21,vegas,Las Vegas Grand Prix,R,989,791,693,6151.6,6201,-0.0079593,0.99871,1.4,4865,,True
-2026,22,losail,Qatar Grand Prix,Q,276,105,90,5379.5,5419,-0.007281,0.99897,1.32,8,,True
-2026,22,losail,Qatar Grand Prix,R,1135,977,882,5381.1,5419,-0.0069994,1.0014,1.36,618,,True
-2026,23,yas_marina,Abu Dhabi Grand Prix,Q,305,97,81,5223.2,5281,-0.010954,0.99973,1.32,54,,False
-2026,23,yas_marina,Abu Dhabi Grand Prix,R,1157,1004,918,5225.1,5281,-0.010591,1.0022,1.32,758,,False
+season,round,circuit,event,session,laps,valid,push,length_median_m,length_ref_m,length_err,speed_scale_median,car_gap_p99_s,sentinel_samples,error
+2025,1,albert_park,Australian Grand Prix,Q,303,104,88,5235.4,5278,-0.0080653,1.0011,1.24,2,
+2025,1,albert_park,Australian Grand Prix,R,928,521,398,5236.2,5278,-0.0079108,1,1.281,75,
+2025,2,shanghai,Chinese Grand Prix,Q,314,129,97,5368,5451,-0.015224,0.99541,1.28,0,
+2025,2,shanghai,Chinese Grand Prix,R,1066,996,935,5367.1,5451,-0.01539,0.99837,1.281,16,
+2025,3,suzuka,Japanese Grand Prix,Q,292,109,90,5764,5807,-0.0073971,0.99748,1.561,1,
+2025,3,suzuka,Japanese Grand Prix,R,1059,997,934,5764.4,5807,-0.0073382,0.99867,1.48,12,
+2025,4,bahrain,Bahrain Grand Prix,Q,277,93,79,5335.3,5412,-0.014179,0.99382,1.319,0,
+2025,4,bahrain,Bahrain Grand Prix,R,1129,938,858,5334.6,5412,-0.014304,0.99601,1.679,2,
+2025,5,jeddah,Saudi Arabian Grand Prix,Q,290,111,86,6102.3,6174,-0.011618,0.9986,1.281,13,
+2025,5,jeddah,Saudi Arabian Grand Prix,R,899,792,745,6103.5,6174,-0.011425,1.0015,1.32,9,
+2025,6,miami,Miami Grand Prix,Q,314,112,91,5342.9,5412,-0.012772,0.9998,1.241,1,
+2025,6,miami,Miami Grand Prix,R,559,465,449,5342.3,5412,-0.012878,1.0014,1.84,2,
+2025,7,imola,Emilia Romagna Grand Prix,Q,282,93,83,4860.8,4909,-0.0098232,0.99551,1.36,0,
+2025,7,imola,Emilia Romagna Grand Prix,R,1207,943,863,4863,4909,-0.0093692,0.99805,1.36,14,
+2025,8,monaco,Monaco Grand Prix,Q,433,252,97,3267,3337,-0.020992,0.99431,1.36,7,
+2025,8,monaco,Monaco Grand Prix,R,1425,1271,955,3266.7,3337,-0.021055,0.99519,1.44,13,
+2025,9,catalunya,Spanish Grand Prix,Q,247,89,76,4605.2,4657,-0.011119,0.99323,1.2887,47,
+2025,9,catalunya,Spanish Grand Prix,R,1204,973,881,4606.2,4657,-0.010905,0.99639,1.361,23,
+2025,10,villeneuve,Canadian Grand Prix,Q,390,186,107,4310.1,4361,-0.011665,0.99642,1.32,11,
+2025,10,villeneuve,Canadian Grand Prix,R,1349,1157,1045,4309.5,4361,-0.011817,0.99924,1.32,78,
+2025,11,red_bull_ring,Austrian Grand Prix,Q,310,114,93,4285.8,4318,-0.0074635,0.99703,1.32,0,
+2025,11,red_bull_ring,Austrian Grand Prix,R,1128,994,904,4287.8,4318,-0.0069895,0.99903,1.321,9,
+2025,12,silverstone,British Grand Prix,Q,291,115,90,5819.6,5891,-0.012115,0.99894,1.32,12,
+2025,12,silverstone,British Grand Prix,R,827,486,392,5821.7,5891,-0.011768,0.99817,1.28,70,
+2025,13,spa,Belgian Grand Prix,Q,292,101,84,6943.1,7004,-0.0087009,0.99936,1.319,4,
+2025,13,spa,Belgian Grand Prix,R,879,805,645,6941.8,7004,-0.0088874,1.0013,1.281,744,
+2025,14,hungaroring,Hungarian Grand Prix,Q,264,103,85,4318.9,4381,-0.014176,0.99394,1.32,0,
+2025,14,hungaroring,Hungarian Grand Prix,R,1369,1289,1119,4321.1,4381,-0.013671,0.99632,1.4,16,
+2025,15,zandvoort,Dutch Grand Prix,Q,290,100,90,4206.1,4259,-0.012421,0.99206,1.401,2,
+2025,15,zandvoort,Dutch Grand Prix,R,1365,988,945,4205.8,4259,-0.012502,0.9949,1.399,1,
+2025,16,monza,Italian Grand Prix,Q,315,122,96,5756.7,5793,-0.0062606,0.99982,1.161,0,
+2025,16,monza,Italian Grand Prix,R,976,907,807,5757.1,5793,-0.0061954,1.0025,1.321,40,
+2025,17,baku,Azerbaijan Grand Prix,Q,0,0,0,,6003,,,,0,process: ValueError('2025 R17 baku Q: no laps in OpenF1')
+2025,17,baku,Azerbaijan Grand Prix,R,968,836,774,5953.8,6003,-0.0081957,1.0033,1.241,102,
+2025,18,marina_bay,Singapore Grand Prix,Q,298,116,84,4856.3,4940,-0.016946,0.99317,1.319,10,
+2025,18,marina_bay,Singapore Grand Prix,R,1229,1161,988,4857.3,4940,-0.016744,0.99626,1.361,440,
+2025,19,americas,United States Grand Prix,Q,285,104,76,5415,5513,-0.017781,0.99444,1.28,7,
+2025,19,americas,United States Grand Prix,R,1067,964,890,5417.5,5513,-0.017317,0.99639,1.44,135,
+2025,20,rodriguez,Mexico City Grand Prix,Q,307,120,94,4241.6,4304,-0.014505,0.99916,1.3124,0,
+2025,20,rodriguez,Mexico City Grand Prix,R,1266,1157,1076,4240.8,4304,-0.014686,1.0015,1.44,30,
+2025,21,interlagos,São Paulo Grand Prix,Q,316,122,94,4227.4,4309,-0.018942,0.99674,1.32,0,
+2025,21,interlagos,São Paulo Grand Prix,R,1252,1033,971,4226.6,4309,-0.019128,0.99862,1.2,22,
+2025,22,vegas,Las Vegas Grand Prix,Q,375,275,59,6150.8,6201,-0.0081004,0.99917,1.281,77,
+2025,22,vegas,Las Vegas Grand Prix,R,888,757,696,6149.3,6201,-0.0083424,1.0019,1.279,409,
+2025,23,losail,Qatar Grand Prix,Q,358,169,109,5380.4,5419,-0.0071297,0.99953,1.24,0,
+2025,23,losail,Qatar Grand Prix,R,1070,903,847,5380.3,5419,-0.0071431,1.002,1.359,79,
+2025,24,yas_marina,Abu Dhabi Grand Prix,Q,286,112,92,5224.3,5281,-0.010737,0.9988,2,19,
+2025,24,yas_marina,Abu Dhabi Grand Prix,R,1156,1076,968,5224.9,5281,-0.010623,1.0018,1.32,943,
+2026,1,albert_park,Australian Grand Prix,Q,359,164,97,5236.8,5278,-0.0078141,1.0003,1.441,48,
+2026,1,albert_park,Australian Grand Prix,R,1008,816,690,5236.2,5278,-0.0079103,1.0031,1.801,1675,
+2026,2,shanghai,Chinese Grand Prix,Q,325,88,67,5433.5,5451,-0.0032093,1.0053,1.361,1389,
+2026,2,shanghai,Chinese Grand Prix,R,924,631,581,5434.4,5451,-0.0030488,1.0074,1.399,8227,
+2026,3,suzuka,Japanese Grand Prix,Q,324,127,91,5763.4,5807,-0.0075042,0.99932,1.32,2194,
+2026,3,suzuka,Japanese Grand Prix,R,1108,766,718,5764.8,5807,-0.0072712,1.0005,1.32,11679,
+2026,4,miami,Miami Grand Prix,Q,324,122,93,5343.6,5412,-0.012648,1.0009,1.28,35,
+2026,4,miami,Miami Grand Prix,R,1042,817,736,5342.1,5412,-0.012922,1.0014,1.36,583,
+2026,5,villeneuve,Canadian Grand Prix,Q,456,273,101,4310.3,4361,-0.011616,0.99643,1.28,64,
+2026,5,villeneuve,Canadian Grand Prix,R,1212,1038,782,4309.7,4361,-0.011755,0.99735,1.319,222,
+2026,6,monaco,Monaco Grand Prix,Q,484,288,96,3267.2,3337,-0.020913,0.9958,1.28,1,
+2026,6,monaco,Monaco Grand Prix,R,1452,57,52,3266.8,3337,-0.021042,0.99572,1.239,0,
+2026,7,catalunya,Barcelona Grand Prix,Q,255,91,76,4605.4,4657,-0.011089,0.99297,1.2801,22,
+2026,7,catalunya,Barcelona Grand Prix,R,1241,1039,908,4606.7,4657,-0.010794,0.99543,1.44,246,
+2026,8,red_bull_ring,Austrian Grand Prix,Q,290,97,84,4283.2,4318,-0.0080708,0.9983,1.411,3979,
+2026,8,red_bull_ring,Austrian Grand Prix,R,1342,1169,1029,4288.2,4318,-0.00689,1.0005,1.64,203,
+2026,9,silverstone,British Grand Prix,Q,309,111,91,5819.7,5891,-0.012097,0.99853,1.161,15,
+2026,9,silverstone,British Grand Prix,R,1114,860,788,5821.7,5891,-0.011759,1.0007,1.36,449,
+2026,10,spa,Belgian Grand Prix,Q,269,102,85,6942.8,7004,-0.0087333,0.99889,1.319,55,
+2026,10,spa,Belgian Grand Prix,R,875,686,647,6942.6,7004,-0.0087615,1.0006,1.28,766,
+2026,11,hungaroring,Hungarian Grand Prix,Q,299,114,87,4320.8,4381,-0.01374,0.99474,1.52,3987,
+2026,11,hungaroring,Hungarian Grand Prix,R,1432,105,94,4321.4,4381,-0.013596,0.99778,1.12,336,
+2026,12,zandvoort,Dutch Grand Prix,Q,377,179,83,4208.3,4259,-0.011907,0.99358,1.2584,5,
+2026,12,zandvoort,Dutch Grand Prix,R,1372,1098,944,4207.1,4259,-0.012175,0.99578,1.4,582,
+2026,13,monza,Italian Grand Prix,Q,307,102,80,5755.9,5793,-0.0063973,0.99823,1.36,72,
+2026,13,monza,Italian Grand Prix,R,1055,813,719,5757.3,5793,-0.0061665,0.99987,1.321,1229,
+2026,14,madring,Spanish Grand Prix,Q,312,141,85,5330.6,5474,-0.0262,0.99772,1.24,6,
+2026,14,madring,Spanish Grand Prix,R,1109,1014,803,5332.3,5474,-0.025894,0.99977,1.32,898,
+2026,15,baku,Azerbaijan Grand Prix,Q,373,247,101,5954,6003,-0.0081564,0.99972,1.24,103,
+2026,15,baku,Azerbaijan Grand Prix,R,983,771,689,5953.9,6003,-0.0081758,1.002,1.4,286,
+2026,16,sepang,Bahrain Grand Prix in Malaysia,Q,239,92,77,5488.9,5543,-0.0097518,1.002,1.239,8,
+2026,16,sepang,Bahrain Grand Prix in Malaysia,R,1145,679,568,5489.4,5543,-0.0096651,1.0029,1.32,182,
+2026,17,marina_bay,Singapore Grand Prix,Q,363,168,91,4857.1,4940,-0.016778,0.99492,1.32,130,
+2026,17,marina_bay,Singapore Grand Prix,R,1240,1077,914,4857.2,4940,-0.016753,0.99672,1.28,705,
+2026,18,americas,United States Grand Prix,Q,280,111,83,5415.1,5513,-0.017751,0.99483,1.321,32,
+2026,18,americas,United States Grand Prix,R,1166,1004,920,5417.8,5513,-0.017271,0.99654,1.36,779,
+2026,19,rodriguez,Mexico City Grand Prix,Q,366,160,87,4241.2,4304,-0.014603,1.0002,1.44,3,
+2026,19,rodriguez,Mexico City Grand Prix,R,1369,1058,989,4240.9,4304,-0.014652,1.0019,1.4,62,
+2026,20,interlagos,Brazilian Grand Prix,Q,391,264,67,4227,4309,-0.019028,0.99666,1.2,34,
+2026,20,interlagos,Brazilian Grand Prix,R,1437,1286,921,4226.6,4309,-0.019115,0.9974,1.36,433,
+2026,21,vegas,Las Vegas Grand Prix,Q,395,258,104,6151.2,6201,-0.0080286,0.99737,1.28,653,
+2026,21,vegas,Las Vegas Grand Prix,R,989,791,693,6151.6,6201,-0.0079593,0.99871,1.4,4865,
+2026,22,losail,Qatar Grand Prix,Q,276,105,90,5379.5,5419,-0.007281,0.99897,1.32,8,
+2026,22,losail,Qatar Grand Prix,R,1135,977,882,5381.1,5419,-0.0069994,1.0014,1.36,618,
+2026,23,yas_marina,Abu Dhabi Grand Prix,Q,305,97,81,5223.2,5281,-0.010954,0.99973,1.32,54,
+2026,23,yas_marina,Abu Dhabi Grand Prix,R,1157,1004,918,5225.1,5281,-0.010591,1.0022,1.32,758,
