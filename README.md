@@ -8,7 +8,8 @@ The 2026 regulations split power roughly 50/50 between the combustion engine and
 2. **Self-supervised model** trains a transformer on distance-resampled laps to get embeddings and anomaly scores.
 3. **Reinforcement learning** pairs a simplified longitudinal lap simulator with an agent that decides where to deploy and where to harvest energy, so its strategy can be compared with the real one.
 
-> Status: **Phase 0: repository setup.** See [`docs/PLAN.md`](docs/PLAN.md) for the full roadmap.
+> Status: **Phase 1: data pipeline.** See [`docs/PLAN.md`](docs/PLAN.md) for the roadmap and
+> [`docs/decisions.md`](docs/decisions.md) for changes to it.
 
 ## Setup
 
@@ -29,6 +30,18 @@ uv run python scripts/check_gpu.py
 ```
 
 It prints device, compute capability, VRAM and runs a bf16 matmul checked against fp32.
+
+## Data
+
+```bash
+uv run python -m f1el.data build --season 2025 2026
+```
+
+Downloads 2025 and 2026 qualifying and race sessions from [OpenF1](https://openf1.org)
+(free, no account), cuts and cleans laps, and resamples each lap onto a 10 m distance
+grid. About 2.5 hours because of OpenF1's rate limits; interrupt and rerun at will, it
+resumes. The report lands in `reports/data/`. Dataset layout, columns, exclusion rules
+and known data quirks: [`docs/data.md`](docs/data.md).
 
 ## Development
 
@@ -60,6 +73,6 @@ data/           # git-ignored (raw/, interim/, processed/)
 
 ## Data and licence
 
-Telemetry comes from [FastF1](https://github.com/theOehrly/Fast-F1), [Jolpica](https://github.com/jolpica/jolpica-f1) and [OpenF1](https://openf1.org). Raw telemetry is **never** committed; only derived, aggregated data is published. Non-commercial use. This project is unofficial and not associated with Formula 1 or the FIA.
+Telemetry comes from [OpenF1](https://openf1.org) and the calendar from [Jolpica](https://github.com/jolpica/jolpica-f1). Raw telemetry is **never** committed; only derived, aggregated data is published. Non-commercial use. This project is unofficial and not associated with Formula 1 or the FIA.
 
 Code is released under the [MIT License](LICENSE).
