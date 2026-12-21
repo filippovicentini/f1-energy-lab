@@ -1,0 +1,93 @@
+[project]
+name = "f1el"
+version = "0.1.0"
+description = "Energy management in Formula 1: 2025 vs 2026 telemetry analysis and an RL deployment agent."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.1",
+]
+
+[project.optional-dependencies]
+# Select exactly one. RTX 5070 (Blackwell, sm_120) needs CUDA >= 12.8:
+#   cu132 -> latest torch, needs a recent NVIDIA driver (CUDA 13.x)   [recommended]
+#   cu128 -> fallback for older drivers; PyTorch stopped cu128 wheels at torch 2.11
+#   cpu   -> CI and CPU-only machines
+cpu = ["torch>=2.7"]
+cu128 = ["torch>=2.7"]
+cu132 = ["torch>=2.7"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+# ---------------------------------------------------------------------------
+# uv: route torch to the right PyTorch wheel index depending on the extra.
+# CUDA 12.8 is the minimum toolkit with Blackwell (sm_120) kernels.
+# Extras are mutually exclusive (see `conflicts`).
+# ---------------------------------------------------------------------------
+[tool.uv]
+default-groups = ["dev"]
+conflicts = [[{ extra = "cpu" }, { extra = "cu128" }, { extra = "cu132" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cu128" },
+    { index = "pytorch-cu132", extra = "cu132" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "NPY", "PTH", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["f1el"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "gpu: requires a CUDA device (skipped automatically when none is available)",
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "scripts", "tests"]
+# Non-strict to start with; tighten as the codebase stabilises.
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
