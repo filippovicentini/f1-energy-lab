@@ -12,7 +12,7 @@ Il progetto ha tre parti:
 2. **Modello self-supervised**: un transformer allenato sui giri per ottenere embedding e anomaly score, usati per individuare i pattern energetici in modo più robusto delle euristiche.
 3. **Reinforcement learning**: simulatore longitudinale semplificato più agente RL che decide dove usare e dove ricaricare l'energia per minimizzare il tempo sul giro.
 
-Hardware: una GPU NVIDIA RTX 5070 (Blackwell, 12 GB VRAM).
+Hardware: una GPU NVIDIA RTX 5070 Ti (Blackwell, sm_120, 16 GB VRAM; verificata con `check_gpu.py`: ~99 TFLOPS bf16).
 
 ---
 
@@ -52,7 +52,7 @@ f1-energy-lab/
 └── data/              # ignorata da git (raw/, interim/, processed/)
 ```
 
-**Criteri di accettazione:** `uv sync` funziona, `check_gpu.py` vede la 5070, la CI è verde.
+**Criteri di accettazione:** `uv sync` funziona, `check_gpu.py` vede la 5070 Ti, la CI è verde.
 
 ---
 
@@ -87,7 +87,7 @@ f1-energy-lab/
 ## Fase 3 — Modello self-supervised sulla telemetria
 
 - Input: finestre di telemetria ricampionata sulla distanza (velocità, acceleratore, freno, marcia, giri motore, accelerazione derivata), normalizzate per circuito.
-- Modello: piccolo **transformer encoder** con obiettivo di **masked reconstruction** (stile MAE), più un embedding per giro e per segmento. Dimensioni pensate per 12 GB di VRAM: mixed precision bf16, gradient checkpointing solo se serve.
+- Modello: piccolo **transformer encoder** con obiettivo di **masked reconstruction** (stile MAE), più un embedding per giro e per segmento. Dimensioni pensate per 16 GB di VRAM: mixed precision bf16, gradient checkpointing solo se serve.
 - Split: per evento, mai casuale per giro (evita il leakage tra giri della stessa gara). Tieni da parte alcuni circuiti interi come test.
 - Uso del modello:
   - **anomaly score** = errore di ricostruzione locale, per individuare tratti anomali che le euristiche non vedono;
