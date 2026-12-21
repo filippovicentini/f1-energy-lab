@@ -10,9 +10,9 @@ from dataclasses import dataclass
 
 import torch
 
-# bf16 has an 8-bit mantissa: relative error vs fp32 on a K=4096 matmul of
-# standard-normal inputs is ~1e-2. 5e-2 leaves margin and still catches garbage.
-BF16_REL_TOL = 5e-2
+# Relative-error tolerance vs an fp32 reference. bf16 has an 8-bit mantissa
+# (observed ~3e-3 at K=4096); 5e-2 leaves margin and still catches garbage.
+REL_TOL = {torch.bfloat16: 5e-2, torch.float32: 1e-4}
 
 
 @dataclass(frozen=True)
@@ -21,17 +21,19 @@ class GpuReport:
     cuda_build: str | None
     device: str
     device_name: str
+    dtype: str
     capability: tuple[int, int] | None
     total_vram_gib: float | None
-    bf16_supported: bool
+    bf16_supported: bool | None
     matmul_size: int
     matmul_ms: float
     tflops: float
     rel_error_vs_fp32: float
+    rel_tol: float
 
     @property
     def ok(self) -> bool:
-        return self.rel_error_vs_fp32 < BF16_REL_TOL
+        return self.rel_error_vs_fp32 < self.rel_tol
 
     def format(self) -> str:
         cap = f"sm_{self.capability[0]}{self.capability[1]}" if self.capability else "n/a"
@@ -43,10 +45,10 @@ class GpuReport:
             f"device name      : {self.device_name}",
             f"compute cap.     : {cap}",
             f"total VRAM       : {vram}",
-            f"bf16 supported   : {self.bf16_supported}",
-            f"bf16 matmul      : {self.matmul_size}x{self.matmul_size}, "
+            f"bf16 supported   : {'n/a' if self.bf16_supported is None else self.bf16_supported}",
+            f"{'matmul ' + self.dtype:<17}: {self.matmul_size}x{self.matmul_size}, "
             f"{self.matmul_ms:.2f} ms, {self.tflops:.1f} TFLOPS",
-            f"rel. err vs fp32 : {self.rel_error_vs_fp32:.2e} (tol {BF16_REL_TOL:.0e})",
+            f"rel. err vs fp32 : {self.rel_error_vs_fp32:.2e} (tol {self.rel_tol:.0e})",
             f"status           : {'OK' if self.ok else 'FAILED'}",
         ]
         return "\n".join(lines)
@@ -57,12 +59,23 @@ def _sync(device: torch.device) -> None:
         torch.cuda.synchronize(device)
 
 
-def run_check(size: int = 4096, repeats: int = 10, device: str | None = None) -> GpuReport:
-    """Collect device info and time a bf16 matmul on ``device``.
+def run_check(
+    size: int = 4096,
+    repeats: int = 10,
+    device: str | None = None,
+    dtype: torch.dtype | None = None,
+) -> GpuReport:
+    """Collect device info and time a matmul on ``device``.
 
     ``device`` defaults to ``cuda`` when available, otherwise ``cpu``.
+    ``dtype`` defaults to bf16 on CUDA and fp32 on CPU: the CPU path only exists
+    as a smoke test, and some CPU torch wheels crash with an illegal-instruction
+    fault in the bf16 GEMM on CPUs without native bf16 support (seen on the
+    GitHub Windows runners with torch 2.16+cpu).
     """
     dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    if dtype is None:
+        dtype = torch.bfloat16 if dev.type == "cuda" else torch.float32
 
     if dev.type == "cuda":
         props = torch.cuda.get_device_properties(dev)
@@ -71,21 +84,22 @@ def run_check(size: int = 4096, repeats: int = 10, device: str | None = None) ->
         vram: float | None = props.total_memory / 2**30
         bf16 = torch.cuda.is_bf16_supported()
     else:
-        name, capability, vram, bf16 = "CPU", None, None, True
+        name, capability, vram = "CPU", None, None
+        bf16: bool | None = None
 
     gen = torch.Generator(device="cpu").manual_seed(0)
     a32 = torch.randn(size, size, generator=gen).to(dev)
     b32 = torch.randn(size, size, generator=gen).to(dev)
-    a16, b16 = a32.to(torch.bfloat16), b32.to(torch.bfloat16)
+    a, b = a32.to(dtype), b32.to(dtype)
 
     # Warm-up (cuBLAS handle creation, kernel selection).
     for _ in range(2):
-        torch.matmul(a16, b16)
+        torch.matmul(a, b)
     _sync(dev)
 
     t0 = time.perf_counter()
     for _ in range(repeats):
-        out = torch.matmul(a16, b16)
+        out = torch.matmul(a, b)
     _sync(dev)
     elapsed = (time.perf_counter() - t0) / repeats
 
@@ -103,6 +117,7 @@ def run_check(size: int = 4096, repeats: int = 10, device: str | None = None) ->
         cuda_build=torch.version.cuda,
         device=str(dev),
         device_name=name,
+        dtype=str(dtype).removeprefix("torch."),
         capability=capability,
         total_vram_gib=vram,
         bf16_supported=bf16,
@@ -110,4 +125,5 @@ def run_check(size: int = 4096, repeats: int = 10, device: str | None = None) ->
         matmul_ms=elapsed * 1e3,
         tflops=2 * size**3 / elapsed / 1e12,
         rel_error_vs_fp32=rel_err,
+        rel_tol=REL_TOL[dtype],
     )

@@ -13,10 +13,20 @@ from f1el.gpu import run_check  # noqa: E402
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_gpu.py"
 
 
-def test_bf16_matmul_on_cpu_is_close_to_fp32() -> None:
+def test_matmul_on_cpu_defaults_to_fp32() -> None:
     report = run_check(size=256, repeats=2, device="cpu")
+    assert report.dtype == "float32"
     assert report.ok, report.format()
     assert report.tflops > 0
+
+
+# The torch CPU wheel's bf16 GEMM dies with an illegal-instruction fault on the
+# GitHub Windows runners, so this check runs only on Linux/macOS.
+@pytest.mark.skipif(sys.platform == "win32", reason="CPU bf16 GEMM crashes on Windows runners")
+def test_bf16_matmul_on_cpu_is_close_to_fp32() -> None:
+    report = run_check(size=256, repeats=2, device="cpu", dtype=torch.bfloat16)
+    assert report.dtype == "bfloat16"
+    assert report.ok, report.format()
 
 
 @pytest.mark.gpu
