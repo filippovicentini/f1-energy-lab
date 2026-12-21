@@ -7,7 +7,13 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "httpx>=0.29.0",
     "numpy>=2.1",
+    "pandas>=3.1.2",
+    "pandera>=0.37.1",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.5",
+    "typer>=0.29.5",
 ]
 
 [project.optional-dependencies]
@@ -22,9 +28,11 @@ cu132 = ["torch>=2.7"]
 [dependency-groups]
 dev = [
     "mypy>=1.13",
+    "pandas-stubs>=3.1.2.261202",
     "pre-commit>=4.0",
     "pytest>=8.3",
     "ruff>=0.8",
+    "types-pyyaml>=6.0.12.20261220",
 ]
 
 [build-system]
@@ -78,9 +86,10 @@ known-first-party = ["f1el"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --import-mode=importlib"
 markers = [
     "gpu: requires a CUDA device (skipped automatically when none is available)",
+    "network: downloads real data; skipped unless --run-network is given",
 ]
 
 [tool.mypy]
