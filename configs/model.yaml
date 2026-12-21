@@ -1,0 +1,41 @@
+# Phase 3: self-supervised telemetry model (masked reconstruction, MAE style).
+
+data:
+  patch_points: 5             # 5 x 10 m = one 50 m token
+  # z-scored per circuit (stats over every lap of the circuit: no labels involved,
+  # so held-out circuits use their own stats)
+  zscore_channels: [speed, rpm, accel_flat]
+  # already bounded: scaled to [0, 1] with fixed divisors
+  scaled_channels: {throttle: 100.0, brake: 100.0, n_gear: 8.0}
+  corner_window_m: 60.0       # a token within this of a corner apex is "corner"
+  split:
+    test: [silverstone, hungaroring, marina_bay]
+    val: [catalunya, miami]
+
+model:
+  d_model: 256
+  n_heads: 8
+  enc_layers: 6
+  dec_layers: 2
+  ff_mult: 4
+  dropout: 0.1
+  pos_harmonics: 16           # sin/cos of 2*pi*k*lap_fraction, k = 1..16
+
+mask:
+  ratio: 0.5
+  span: [1, 4]                # masked spans of 1-4 tokens (50-200 m)
+
+train:
+  batch_size: 64
+  epochs: 30
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_steps: 500
+  grad_clip: 1.0
+  patience: 5                 # epochs without val improvement before stopping
+  seed: 0
+  num_workers: 0
+
+eval:
+  anomaly_passes: 4           # token i is masked in pass i % 4
+  knn: 5
