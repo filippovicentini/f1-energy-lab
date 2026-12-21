@@ -76,6 +76,31 @@ def test_red_flag_until_green() -> None:
     assert [(x.kind, x.start, x.end) for x in w] == [("red", ts(300), ts(900))]
 
 
+def test_text_only_red_flag_closes_safety_car_and_covers_restart_lap() -> None:
+    # Monza 2026: SC deployed, then a red flag sent only as text (flag is null),
+    # no "SAFETY CAR IN THIS LAP"; the race resumes with "SESSION STARTED".
+    laps = _laps()
+    rc = _rc(
+        [
+            (100, 2, "SAFETY CAR DEPLOYED", None, None),
+            (150, 2, "RED FLAG - RACE SUSPENDED", None, None),
+            (300, 4, "SESSION STARTED", None, None),
+            (600, 7, "INCIDENT INVOLVING CAR 1 (VER) NOTED - RED FLAG INFRINGEMENT", None, None),
+            (900, 10, "CHEQUERED FLAG", "CHEQUERED", "Track"),
+        ]
+    )
+    w = q.neutralisation_windows(rc, ts(10_000), q.leader_lap_starts(laps), is_race=True)
+    assert [(x.kind, x.start, x.end) for x in w] == [
+        ("sc", ts(100), ts(150)),
+        # lap 4 starts at 271, so laps 5 (361) and 6 (451) start after the resumption
+        ("red", ts(150), ts(5 * 90 + 1)),
+    ]
+    reason = q.lap_exclusions(laps, "Race", w)
+    d1 = reason[laps["driver_number"] == 1].tolist()
+    assert d1[5:] == ["", "", "", "", ""]  # from lap 6 on, green running
+    assert set(d1[1:5]) <= {q.SAFETY_CAR, q.RED_FLAG}
+
+
 def test_neutralisation_beats_pit_flags() -> None:
     # Safety car through the pit lane: every car is flagged "pit out".
     laps = _laps()

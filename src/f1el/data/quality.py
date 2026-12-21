@@ -44,7 +44,10 @@ def leader_lap_starts(laps: pd.DataFrame) -> pd.Series:
 
 
 def neutralisation_windows(
-    rc: pd.DataFrame, session_end: pd.Timestamp, lap_starts: pd.Series | None = None
+    rc: pd.DataFrame,
+    session_end: pd.Timestamp,
+    lap_starts: pd.Series | None = None,
+    is_race: bool = False,
 ) -> list[Window]:
     """Safety car, VSC and red-flag periods from race-control messages.
 
@@ -54,7 +57,11 @@ def neutralisation_windows(
       the window closes when the leader starts lap N+2 (``lap_starts``). Without lap
       information it falls back to the next track GREEN, or the session end.
     - VSC: "VSC DEPLOYED" until "VSC ENDING".
-    - Red flag: flag RED until the next track GREEN.
+      If a red flag comes first, the SC window ends there (the red window takes over).
+    - Red flag: flag RED, or a "RED FLAG" message (in some races OpenF1 sends it only
+      as text, with no flag). It lasts until the next track GREEN or "SESSION
+      STARTED", whichever comes first. In a race it extends to the end of the restart
+      lap: the second leader lap start after the resumption.
     """
     if rc.empty:
         return []
@@ -77,21 +84,35 @@ def neutralisation_windows(
             return session_end
         return next_after(t_in, greens)
 
+    # anchored: "CHEQUERED FLAG" contains "RED FLAG", and stewards' notes can
+    # mention a "RED FLAG INFRINGEMENT"
+    is_red = (flag == "RED") | msgs.str.match(r"RED FLAG\b")
+    red_starts = dates[is_red].tolist()
+    resumes = sorted(greens + dates[msgs.str.contains("SESSION STARTED", regex=False)].tolist())
+
+    def red_end(t: pd.Timestamp) -> pd.Timestamp:
+        resume = next_after(t, resumes)
+        if is_race and lap_starts is not None and resume < session_end:
+            later = sorted(pd.Timestamp(x) for x in lap_starts if pd.Timestamp(x) > resume)
+            return later[1] if len(later) > 1 else session_end
+        return resume
+
     windows: list[Window] = []
     is_vsc_msg = msgs.str.contains("VSC") | msgs.str.contains("VIRTUAL")
     sc_in_rows = rc[msgs.str.contains("SAFETY CAR IN THIS LAP") & ~is_vsc_msg]
     for t in dates[msgs.str.contains("SAFETY CAR DEPLOYED") & ~is_vsc_msg]:
         later = sc_in_rows[sc_in_rows["date"] > t]
         if later.empty:
-            windows.append(Window("sc", t, session_end))
+            end = session_end
         else:
             row = later.iloc[0]
-            windows.append(Window("sc", t, sc_end(row["date"], row.get("lap_number"))))
+            end = sc_end(row["date"], row.get("lap_number"))
+        windows.append(Window("sc", t, min(end, next_after(t, red_starts))))
     vsc_end = dates[is_vsc_msg & msgs.str.contains("ENDING")].tolist()
     for t in dates[is_vsc_msg & msgs.str.contains("DEPLOYED")]:
         windows.append(Window("vsc", t, next_after(t, vsc_end)))
-    for t in dates[flag == "RED"]:
-        windows.append(Window("red", t, next_after(t, greens)))
+    for t in red_starts:
+        windows.append(Window("red", t, red_end(t)))
     return windows
 
 

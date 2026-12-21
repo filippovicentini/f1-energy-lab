@@ -122,3 +122,9 @@ def test_stationary_samples_do_not_break_resampling() -> None:
 def test_too_few_samples_returns_none() -> None:
     car = _car(np.array([-1.0, 50.0]), np.array([100.0, 100.0]))
     assert build_lap_trace(car, None, T0, 30.0, CONT, DISC) is None
+
+
+def test_zero_speed_lap_has_nan_speed_scale() -> None:
+    t = np.arange(0.0, 90.0, 0.25)
+    tr = build_lap_trace(_car(t, np.zeros_like(t)), None, T0, 90.0, CONT, DISC)
+    assert tr is None or (tr.integrated_length_m == 0 and np.isnan(tr.speed_scale))

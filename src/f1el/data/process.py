@@ -71,7 +71,9 @@ def process_session(ref: SessionRef) -> SessionResult:
     session_end = end_of_laps.max()
     if pd.isna(session_end):
         session_end = laps["date_start"].max()
-    windows = q.neutralisation_windows(rc, session_end, q.leader_lap_starts(laps))
+    windows = q.neutralisation_windows(
+        rc, session_end, q.leader_lap_starts(laps), is_race=ref.session_name == "Race"
+    )
     yellows = q.yellow_windows(rc, session_end)
 
     laps["exclusion"] = q.lap_exclusions(laps, ref.session_name, windows)
@@ -135,7 +137,8 @@ def process_session(ref: SessionRef) -> SessionResult:
             tr = build_lap_trace(
                 car, loc if not loc.empty else None, lap["date_start"], dur, cont, disc
             )
-            if tr is None:
+            if tr is None or not tr.integrated_length_m > 0:
+                # no samples, or a speed trace that is zero for the whole lap
                 laps.loc[i, "exclusion"] = q.NO_TELEMETRY
                 continue
             stats["length_m"][i] = tr.length_m
@@ -156,7 +159,7 @@ def process_session(ref: SessionRef) -> SessionResult:
                 laps.loc[i, "exclusion"] = q.TELEMETRY_GAP
             elif stats["loc_max_gap_s"][i] > qc["max_sample_gap_s"]:
                 laps.loc[i, "exclusion"] = q.NO_LOCATION
-            elif abs(tr.speed_scale - 1) > qc["max_speed_xy_mismatch"]:
+            elif not abs(tr.speed_scale - 1) <= qc["max_speed_xy_mismatch"]:  # NaN fails too
                 laps.loc[i, "exclusion"] = q.SPEED_XY_MISMATCH
             else:
                 traces[i] = tr

@@ -66,13 +66,13 @@ at Sepang). `RR` is the Jolpica round.
 | Reason | Rule |
 | --- | --- |
 | `no_lap_time` | No lap time or start time |
-| `red_flag` | Overlaps a red flag (RED until the next track GREEN) |
-| `safety_car` | Overlaps a safety car (DEPLOYED until the restart lap ends) |
+| `red_flag` | Overlaps a red flag: flag RED or a message starting "RED FLAG", until the next track GREEN or "SESSION STARTED"; in a race, until the restart lap ends |
+| `safety_car` | Overlaps a safety car (DEPLOYED until the restart lap ends, or until a red flag) |
 | `virtual_safety_car` | Overlaps a VSC (DEPLOYED until ENDING) |
 | `race_lap_1` | First racing lap (standing start) |
 | `pit_out` | OpenF1 `is_pit_out_lap` |
 | `pit_in` | The lap before a pit-out lap (in qualifying it includes garage time) |
-| `no_telemetry` | Fewer than two car samples inside the lap |
+| `no_telemetry` | Fewer than two car samples inside the lap, or speed zero for the whole lap |
 | `telemetry_gap` | A car-sample gap larger than `quality.max_sample_gap_s` |
 | `low_location_coverage` | A position-sample gap larger than `quality.max_sample_gap_s` |
 | `speed_xy_mismatch` | x/y and speed-integrated lengths differ by more than `quality.max_speed_xy_mismatch` |
@@ -109,6 +109,17 @@ because speed sensors differ by up to ~1% between cars.
 - **Speed sensors differ between cars**: on Melbourne 2026, cars 11 and 77 integrate
   to ~0.8% shorter laps than the rest. The x/y rescaling removes this from distance,
   but raw `speed` keeps the bias: compare speeds across teams with care.
-- **Official circuit lengths are ~0.8% longer** than the measured lap (centreline vs
-  racing line), consistently in every session checked.
+- **Official circuit lengths are 0.3–2.6% longer** than the measured lap, depending
+  on the circuit (centreline vs racing line, and possibly the reference values).
+  The gap is stable within a circuit: Q vs R and 2025 vs 2026 agree to ~0.1% except
+  Shanghai (−1.5% in 2025, −0.3% in 2026). See `reports/data/README.md`.
+- **Red flags are sometimes sent only as text**: "RED FLAG - RACE SUSPENDED" with a
+  null `flag` (Monza 2026). Matching must be anchored: "CHEQUERED FLAG" contains
+  "RED FLAG", and stewards' notes mention "RED FLAG INFRINGEMENT".
+- **Some sessions have gaps at the source**:
+  - 2025 Baku qualifying: OpenF1 has no laps at all (session not processed).
+  - 2026 Monaco race: position data is missing for most of the race, so most laps are
+    `low_location_coverage`.
+  - 2026 Hungary race: ~77% of position samples repeat the previous x/y (stale
+    positions), so the x/y path is ~13% short and most laps are `speed_xy_mismatch`.
 - **x/y/z are in decimetres** in OpenF1; converted to metres in the processed data.

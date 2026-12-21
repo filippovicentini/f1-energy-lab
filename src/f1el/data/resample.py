@@ -56,6 +56,9 @@ class LapTrace:
 
     @property
     def speed_scale(self) -> float:
+        """x/y path length over speed integral; NaN if either is unusable."""
+        if not self.integrated_length_m > 0:
+            return float("nan")
         return self.xy_length_m / self.integrated_length_m
 
 
