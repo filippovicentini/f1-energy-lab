@@ -1,0 +1,1 @@
+"""Self-supervised telemetry model."""
